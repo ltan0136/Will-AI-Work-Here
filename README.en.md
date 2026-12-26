@@ -1,7 +1,11 @@
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <img src="assets/benchlark-wordmark.svg" width="364" alt="BenchLark — a skylark peering through a magnifying glass above the wordmark">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/benchlark-wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/benchlark-wordmark.svg">
+    <img src="assets/benchlark-wordmark.svg" width="364" alt="BenchLark — a skylark peering through a magnifying glass above the wordmark">
+  </picture>
 </p>
 
 <h1 align="center">Will AI Work Here?</h1>
