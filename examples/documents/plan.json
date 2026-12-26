@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "batch_id": "documents-b",
+  "synthetic": true,
+  "scenario": "document-change-check",
+  "system": "mockllm/documents",
+  "run_id": "documents-run",
+  "eval_id": "diffs",
+  "threshold": 0.95,
+  "scorer": "exact",
+  "tasks": [
+    {"id": "amount", "prediction": 0.99},
+    {"id": "unchanged", "prediction": 0.85},
+    {"id": "unit", "prediction": 0.75}
+  ],
+  "eee": {
+    "model_id": "mockllm/documents",
+    "evaluation_id": "diffs/mockllm_documents/1700000000.0"
+  }
+}

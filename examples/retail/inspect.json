@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "eval": {"model": "mockllm/retail", "run_id": "retail-run", "eval_id": "orders"},
+  "samples": [
+    {"id": "cancel-02", "epoch": 1, "scores": {"final_state": {"value": "C"}, "communication": {"value": "I"}}},
+    {"id": "return-01", "epoch": 2, "scores": {"final_state": {"value": "C"}, "communication": {"value": "C"}}},
+    {"id": "return-01", "epoch": 1, "scores": {"final_state": {"value": "I"}, "communication": {"value": "C"}}},
+    {"id": "address-04", "epoch": 1, "error": {"message": "Simulated timeout"}},
+    {"id": "tracking-03", "epoch": 1, "scores": {"communication": {"value": "C"}}}
+  ]
+}

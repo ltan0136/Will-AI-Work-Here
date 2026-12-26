@@ -1,0 +1,9 @@
+{
+  "status": "success",
+  "eval": {"run_id": "documents-run", "eval_id": "diffs", "model": "mockllm/documents"},
+  "samples": [
+    {"id": "amount", "epoch": 1, "scores": {"exact": {"value": "C"}}},
+    {"id": "unchanged", "epoch": 1, "scores": {"exact": {"value": "C"}}},
+    {"id": "unit", "epoch": 1, "scores": {"exact": {"value": "C"}}}
+  ]
+}
