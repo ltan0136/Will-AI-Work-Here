@@ -1,6 +1,10 @@
-# Will AI Work Here?
+<p align="center">
+  <img src="assets/will-ai-work-here.png" width="152" height="152" alt="Will AI Work Here? — 蓝绿色折带组成的 W 与验证勾，上方橙点标记应用场景">
+</p>
 
-**让 AI 评测经得起下一批真实任务的检验。**
+<h1 align="center">Will AI Work Here?</h1>
+
+<p align="center"><strong>让 AI 评测经得起下一批真实任务的检验。</strong></p>
 
 Will AI Work Here? is a proposed open platform for testing how well AI evaluations predict real work. It asks which system to use, when a person should review its output, and what changes invalidate an earlier recommendation. The first study will compare predictions with independent acceptance decisions on held-out tasks.
 
