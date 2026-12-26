@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/will-ai-work-here.png" width="152" height="152" alt="Will AI Work Here? — 蓝绿色折带组成的 W 与验证勾，上方橙点标记应用场景">
+  <img src="assets/benchlark.svg" width="152" height="152" alt="BenchLark 评测云雀，朝阳和对勾形的翅膀象征每日复查与持续验证">
 </p>
 
 <h1 align="center">Will AI Work Here?</h1>
