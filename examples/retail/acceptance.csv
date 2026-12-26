@@ -1,0 +1,5 @@
+run_id,eval_id,id,epoch,accepted,critical
+retail-run,orders,return-01,1,1,0
+retail-run,orders,return-01,2,1,0
+retail-run,orders,cancel-02,1,0,1
+retail-run,orders,tracking-03,1,1,0

@@ -1,0 +1,31 @@
+name: Offline review
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check scoring and report behavior
+        run: python -m unittest discover -v
+      - name: Reproduce all public cases
+        run: |
+          python -m benchlark demo
+          python -m benchlark review examples/retail --out reports/retail
+          python -m benchlark review examples/documents --out reports/documents

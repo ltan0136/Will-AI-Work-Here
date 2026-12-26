@@ -1,0 +1,4 @@
+run_id,eval_id,id,epoch,accepted,critical
+documents-run,diffs,unit,1,1,0
+documents-run,diffs,amount,1,0,1
+documents-run,diffs,unchanged,1,1,0

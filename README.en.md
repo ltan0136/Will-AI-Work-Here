@@ -12,11 +12,32 @@
 
 <p align="center"><strong>Can today’s AI evaluations predict performance on the next batch of real tasks?</strong></p>
 
-Will AI Work Here? is a proposed open platform for testing how well AI evaluations predict real work. It asks which system to use, when a person should review its output, and what changes invalidate an earlier recommendation. The first study will compare predictions with independent acceptance decisions on held-out tasks.
+Will AI Work Here? studies whether AI evaluations predict real work. Which system should a team choose? When should a person review the output? Which changes invalidate a recommendation? **BenchLark** is the project's offline tool for comparing evaluation scores with independent acceptance decisions, one task at a time.
 
-> **Design stage**
+> **v0.1.0 · Runnable offline**
 >
-> This repository describes the project goals, system design and validation plan. The project has no runnable release, live integrations or measured results yet. The example illustrates the method, and the study sizes are provisional.
+> Review one batch of binary grades, independent decisions and supporting records. All included examples are synthetic. The 100 base cases and 600 runs below are planned. No comparative results from real models are available yet.
+
+## Quick start
+
+[Download the source](https://github.com/ltan0136/Will-AI-Work-Here/archive/refs/heads/main.zip), unzip it and run these commands at the repository root with Python 3.11 or newer. The core uses only the standard library and needs no account, network or model key.
+
+```sh
+python -m benchlark demo
+python -m benchlark review examples/retail --out reports/retail
+python -m benchlark review examples/documents --out reports/documents
+python -m unittest discover -v
+```
+
+Each review prints its output paths. Open `report.html` in a browser, select English, search by task ID or filter false acceptances and disagreements. The adjacent `report.json` contains individual results, denominators and input digests. Choose a fresh output directory to preserve earlier evidence. Omit `--out` to let BenchLark choose one.
+
+| Report | What to check |
+| --- | --- |
+| 1,000 documents | Open `reports/demo/report.html` on the first run. The scored pass rate is 98% with 100 unknown outcomes. At least 68 more must pass to reach 95% across the batch if existing grades stand. |
+| [Retail support](examples/retail) | Filter by grader disagreement. Of 6 planned attempts, 1 is missing, 1 failed to execute and 1 lacks a primary score. Epochs distinguish repeats. |
+| [Document checks](examples/documents) | The primary grader passes all 3 items. Independent review records a critical failure on `amount`. Matching EEE scores alone cannot establish acceptance. |
+
+**Use your own data**　Copy an example into `local-data/` and prepare the plan, Inspect JSON and independent acceptance CSV using the [input specification](docs/formats.md). Optionally include an Every Eval Ever instance export. See [scope, decision rules and integration checks](docs/review.md).
 
 [Goals](#goals) · [Example report](#example-report) · [Architecture](#architecture) · [Evaluation protocol](#evaluation-protocol) · [Technology choices](#technology-choices) · [First study](#first-study) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
@@ -108,7 +129,7 @@ The smallest unit of evaluation is **system configuration × task scope × opera
 - **After execution**, keep the AI draft, human edits, final deliverable, independent acceptance decision and delayed feedback separately. Allow multiple graders to score the same artifact.
 - **When a conclusion changes**, append a record. Keep the earlier judgment, evidence cutoff, reason for the change and replacement version. Show known counterexamples alongside supporting evidence.
 
-The first version will use local files and a lightweight query engine. The execution environment will be isolated from write access to live business systems. Reference answers and grading materials will be stored separately. Raw organizational data will stay local by default. Only approved statistics and reproduction instructions will enter the public catalog. The platform will provide evidence for decisions. Users will retain authority over approvals and actions in their own operations.
+The current tool reads local files without calling a model or writing to business systems. The planned internal workspace will add a lightweight query engine and keep reference answers and grading materials separate. Raw organizational data will stay local by default. Only approved statistics and reproduction instructions will enter the public catalog. Users will retain authority over approvals and actions in their own operations.
 
 ## Evaluation protocol
 
@@ -141,7 +162,7 @@ Report denominators and uncertainty for every comparison. Group cases by origina
 
 ## Technology choices
 
-The following projects are **candidate dependencies and methodological references**. None are integrated yet. We plan to reuse existing runners, task environments and exchange formats so we can focus on comparing results across sources, validating graders, measuring real-world acceptance, making predictions and rechecking conclusions over time.
+The current reader checks binary scores from Inspect JSON against optional Every Eval Ever 0.3.0 instance records. The [optional integration test](tools/inspect_smoke.py) exercises conversion with a local mock model. The other projects below are candidate dependencies and methodological references. We plan to reuse existing runners, task environments and exchange formats so we can focus on comparability, grader validation, real-world acceptance, prediction and revalidation.
 
 | Purpose | Candidates | Integration plan |
 | --- | --- | --- |
@@ -172,7 +193,7 @@ We plan to test one protocol on two kinds of work with different acceptance crit
 
 ## Roadmap
 
-**Our first deliverable will be a report that readers can verify offline.** We plan to convert existing Inspect logs to the Every Eval Ever format, check the converted data against the original records and link it to an independent acceptance table. Without calling the model again, readers will be able to identify unscored tasks, see where graders disagree and determine which conclusions the evidence supports.
+**The first working version covers parts of M0 and M1.** Given a plan, an existing log and independent decisions, BenchLark produces an offline report of individual scores, missing grades and disagreements. Regrading original business outputs, independently validating grader quality and testing predictions on future tasks remain open.
 
 Each milestone depends on verifiable results. The first 12 weeks are a preliminary planning window. Later stages depend on access to real samples, permission from partners and the availability of independent review.
 

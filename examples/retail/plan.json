@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "batch_id": "retail-a",
+  "synthetic": true,
+  "scenario": "retail-support",
+  "system": "mockllm/retail",
+  "run_id": "retail-run",
+  "eval_id": "orders",
+  "threshold": 0.95,
+  "scorer": "final_state",
+  "tasks": [
+    {"id": "return-01", "epoch": 1, "prediction": 0.9},
+    {"id": "return-01", "epoch": 2, "prediction": 0.9},
+    {"id": "cancel-02", "prediction": 0.8},
+    {"id": "tracking-03", "prediction": 0.7},
+    {"id": "address-04", "prediction": 0.6},
+    {"id": "exchange-05", "prediction": 0.5}
+  ]
+}
