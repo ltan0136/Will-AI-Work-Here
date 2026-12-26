@@ -1,3 +1,5 @@
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
 <p align="center">
   <img src="assets/benchlark.svg" width="152" height="152" alt="BenchLark 评测云雀，朝阳和对勾形的翅膀象征每日复查与持续验证">
 </p>
@@ -6,9 +8,9 @@
 
 <p align="center"><strong>让 AI 评测经得起下一批真实任务的检验。</strong></p>
 
-Will AI Work Here? is a proposed open platform for testing how well AI evaluations predict real work. It asks which system to use, when a person should review its output, and what changes invalidate an earlier recommendation. The first study will compare predictions with independent acceptance decisions on held-out tasks.
+Will AI Work Here? 是一个筹建中的开放平台，旨在检验 AI 评测能否预测真实工作中的表现。面对具体任务，该选哪套系统？哪些结果需要人工复核？哪些变化会让原有建议失效？首轮研究将先对留出任务作出预测，再将预测与独立验收结果对照。
 
-> **Design stage · 设计阶段**
+> **设计阶段**
 >
 > 当前仓库记录项目目标、系统设计和验证计划。尚无可运行版本、已接入的服务或实测成绩。文中的算例用于说明方法，实验规模为计划值。
 
