@@ -1,7 +1,7 @@
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <img src="assets/benchlark.svg" width="152" height="152" alt="BenchLark, a skylark with a checkmark wing at sunrise, represents daily checks and continuous validation">
+  <img src="assets/benchlark-wordmark.svg" width="364" alt="BenchLark — a skylark peering through a magnifying glass above the wordmark">
 </p>
 
 <h1 align="center">Will AI Work Here?</h1>
