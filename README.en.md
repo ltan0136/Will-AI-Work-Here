@@ -16,7 +16,7 @@ Will AI Work Here? studies whether AI evaluations predict real work. Which syste
 
 > **v0.1.0 · Runnable offline**
 >
-> Review one batch of binary grades, independent decisions and supporting records. All included examples are synthetic. The 100 base cases and 600 runs below are planned. No comparative results from real models are available yet.
+> Review binary grades and independent decisions or test a routing proposal on a later batch. All included examples are synthetic. The 100 base cases and 600 runs below are planned. No comparative results from real models are available yet.
 
 ## Quick start
 
@@ -40,6 +40,22 @@ Each review prints its output paths. Open `report.html` in a browser, select Eng
 **Use your own data**　Copy an example into `local-data/` and prepare the plan, Inspect JSON and independent acceptance CSV using the [input specification](docs/formats.md). Optionally include an Every Eval Ever instance export. See [scope, decision rules and integration checks](docs/review.md).
 
 [Goals](#goals) · [Example report](#example-report) · [Architecture](#architecture) · [Evaluation protocol](#evaluation-protocol) · [Technology choices](#technology-choices) · [First study](#first-study) · [Roadmap](#roadmap) · [Contributing](#contributing)
+
+## Test a review policy on the next batch
+
+Operations sets an acceptance target and review budget, evaluators propose assignments from past data and an independent team checks the next batch. This offline exercise takes no release action.
+
+```sh
+python -m benchlark.prospective demo --out reports/transfer
+python -m benchlark.prospective freeze reports/transfer/prior reports/transfer/next --budget 2 --out reports/reproduction.json
+python -m benchlark.prospective reveal reports/transfer/prior reports/transfer/next --frozen reports/reproduction.json
+```
+
+The synthetic demo writes the proposal before generating new outcomes. All 20 historical tasks predicted at 0.9 or above passed. The rule proposes automation for three new tasks and sends two to people. The primary grader accepts all five. Independent review finds a critical error on `next-0`, the highest prediction at 0.99. See `exceptions` in `reports/transfer/report.json`.
+
+- For a study, record each task's `prediction` in advance. Match scenario, system, scorer, threshold and synthetic flag. Use distinct batches, runs and task IDs. Archive the output of `freeze` before collecting new outcomes. It reads historical evidence and only the new `plan.json`.
+- Keep the widest high-prediction prefix with complete acceptance decisions and critical checks, zero critical failures and sufficient acceptance. Ties stay together. The default minimum is 20 historical rows. Missing predictions or no eligible cutoff require human review. Excess demand above `--budget` stays visible and never expands automation.
+- Supply logs and independent labels for the next batch, then run `reveal` to reproduce the proposal. The `decision` concerns the automatic subset and review budget. See `all_tasks` for all original outcomes. Missing labels or critical checks prevent a pass. Review slots exclude the cost of independent validation. Digests detect changed files but cannot attest timing. Archive the original proposal separately. Historical thresholds give no guarantee on future tasks.
 
 ## Goals
 
@@ -193,7 +209,7 @@ We plan to test one protocol on two kinds of work with different acceptance crit
 
 ## Roadmap
 
-**The first working version covers parts of M0 and M1.** Given a plan, an existing log and independent decisions, BenchLark produces an offline report of individual scores, missing grades and disagreements. Regrading original business outputs, independently validating grader quality and testing predictions on future tasks remain open.
+**The first working version covers parts of M0 and M1.** Given a plan, an existing log and independent decisions, BenchLark produces an offline report of individual scores, missing grades and disagreements. A separate freeze and reveal exercise supports prospective validation. Regrading original business outputs, independently validating grader quality and collecting real prospective outcomes remain open.
 
 Each milestone depends on verifiable results. The first 12 weeks are a preliminary planning window. Later stages depend on access to real samples, permission from partners and the availability of independent review.
 

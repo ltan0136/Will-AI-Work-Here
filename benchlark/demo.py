@@ -33,3 +33,36 @@ def write_example(folder: Path) -> None:
     (folder / "acceptance.csv").write_text(
         "run_id,eval_id,id,epoch,accepted,critical\n", encoding="utf-8", newline="\n"
     )
+
+
+def transfer_plan(folder: Path, predictions: list[float | None]) -> None:
+    """Build uniquely named planned cases, with no results in this step."""
+    folder.mkdir()
+    plan = {
+        "schema_version": 1,
+        "batch_id": folder.name,
+        "run_id": f"run-{folder.name}",
+        "eval_id": "change-check",
+        "scenario": "document-change-check",
+        "system": "mockllm/illustration",
+        "scorer": "changed",
+        "synthetic": True,
+        "threshold": 0.95,
+        "tasks": [{"id": f"{folder.name}-{i}", "prediction": p} for i, p in enumerate(predictions)],
+    }
+    (folder / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
+
+
+def transfer_labels(folder: Path, results: list[str]) -> None:
+    """The mock primary grader always passes, regardless of independent labels."""
+    plan = json.loads((folder / "plan.json").read_bytes())
+    header = {"run_id": plan["run_id"], "eval_id": plan["eval_id"], "model": plan["system"]}
+    rows = ["run_id,eval_id,id,epoch,accepted,critical"]
+    samples = []
+    for task, label in zip(plan["tasks"], results, strict=True):
+        samples.append({"id": task["id"], "epoch": 1, "scores": {"changed": {"value": "C"}}})
+        rows.append(f"{header['run_id']},{header['eval_id']},{task['id']},1,{label}")
+    with (folder / "inspect.json").open("x", encoding="utf-8") as stream:
+        json.dump({"eval": header, "samples": samples}, stream, indent=2)
+    with (folder / "acceptance.csv").open("x", encoding="utf-8") as stream:
+        stream.write("\n".join(rows) + "\n")
